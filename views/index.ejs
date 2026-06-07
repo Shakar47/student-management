@@ -1,0 +1,54 @@
+<%- include('partials/header') %>
+
+<div class="page-header">
+  <h1>All Students</h1>
+  <p class="subtitle">Functionality 1 — View All Students (Web Route)</p>
+</div>
+
+<% if (students.length === 0) { %>
+  <div class="empty-state">No students found. <a href="/add">Add one!</a></div>
+<% } else { %>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Matric No.</th>
+        <th>Course</th>
+        <th>GPA</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% students.forEach(student => { %>
+      <tr>
+        <td><%= student.id %></td>
+        <td><strong><%= student.name %></strong></td>
+        <td><code><%= student.matric %></code></td>
+        <td><%= student.course %></td>
+        <td>
+          <span class="badge <%= student.gpa >= 3.5 ? 'badge-green' : student.gpa >= 3.0 ? 'badge-yellow' : 'badge-red' %>">
+            <%= student.gpa.toFixed(2) %>
+          </span>
+        </td>
+        <td class="actions">
+          <a href="/student/<%= student.id %>" class="btn btn-info">View</a>
+          <a href="/edit/<%= student.id %>" class="btn btn-warning">Edit</a>
+          <form action="/delete/<%= student.id %>" method="POST" style="display:inline" 
+                onsubmit="return confirm('Delete this student?')">
+            <button type="submit" class="btn btn-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<div class="api-hint">
+  <strong>💡 REST API available:</strong>
+  <code>GET /api/students</code> — returns all students as JSON &nbsp;|&nbsp;
+  <code>POST /api/students</code> — creates a student via JSON
+</div>
+
+<%- include('partials/footer') %>
